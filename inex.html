@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>බෞද්ධ තර්ක ශාස්ත්‍රය — න්‍යාය බින්දුව MCQ පුහුණුව</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Noto Sans Sinhala Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f7f3eb',
+            card: '#ffffff',
+            maroon: {
+              DEFAULT: '#6b2d18',
+              dark: '#4f2010',
+              light: '#8c3f25',
+              soft: '#f6ebe6'
+            },
+            ink: '#221f1b',
+            muted: '#665f56',
+            borderwarm: '#e2d9cb'
+          },
+          fontFamily: {
+            sinhala: ['"Noto Sans Sinhala"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background-color: #f7f3eb;
+      color: #221f1b;
+    }
+
+    /* Smooth card transitions */
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-card {
+      transition: all 0.2s ease;
+    }
+
+    .option-card:not(:disabled):hover {
+      border-color: #6b2d18;
+      background-color: #fbf7f3;
+      transform: translateY(-1px);
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Main Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-10 flex-grow">
+
+    <!-- Header Banner (Visible on Quiz & Results) -->
+    <header id="mini-header" class="hidden mb-6 flex items-center justify-between border-b border-borderwarm pb-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-maroon leading-snug">
+          බෞද්ධ තර්ක ශාස්ත්‍රය — න්‍යාය බින්දුව
+        </h1>
+        <p class="text-xs text-muted">MCQ පුහුණු ප්‍රශ්නාවලිය</p>
+      </div>
+      <div class="bg-maroon-soft text-maroon border border-maroon/20 rounded-full px-3.5 py-1.5 text-sm font-semibold shadow-sm">
+        ලකුණු: <span id="live-score">0</span> / <span id="live-total">10</span>
+      </div>
+    </header>
+
+    <!-- 1. WELCOME / START SCREEN -->
+    <section id="start-screen" class="fade-in bg-card border border-borderwarm border-t-4 border-t-maroon rounded-2xl shadow-md p-6 sm:p-10 text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-maroon-soft text-maroon mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+
+      <span class="inline-block bg-maroon-soft text-maroon text-xs font-semibold px-3 py-1 rounded-full mb-3 tracking-wide">
+        අධ්‍යයන පුහුණු පරීක්ෂණය
+      </span>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-ink leading-tight mb-4">
+        බෞද්ධ තර්ක ශාස්ත්‍රය — න්‍යාය බින්දුව MCQ පුහුණුව
+      </h1>
+
+      <p class="text-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+        ඔබගේ සටහන් පිටු 10ම ආවරණය වන පරිදි සකස් කරන ලද ප්‍රශ්න 10 කින් සමන්විත වේ.
+        පිළිතුරක් තෝරාගත් වහාම එහි නිවැරදි බව හෝ <strong>වැරදුණු හේතුව</strong> පැහැදිලිව දැකගත හැකිය.
+      </p>
+
+      <!-- Info Chips -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto mb-8 text-sm">
+        <div class="bg-parchment border border-borderwarm rounded-xl p-3">
+          <div class="font-bold text-maroon text-lg">10</div>
+          <div class="text-muted text-xs">මුළු ප්‍රශ්න ගණන</div>
+        </div>
+        <div class="bg-parchment border border-borderwarm rounded-xl p-3">
+          <div class="font-bold text-maroon text-lg">පිටු 10</div>
+          <div class="text-muted text-xs">ආවරණය වන සටහන්</div>
+        </div>
+        <div class="bg-parchment border border-borderwarm rounded-xl p-3">
+          <div class="font-bold text-maroon text-lg">ක්ෂණික</div>
+          <div class="text-muted text-xs">පැහැදිලි කිරීම් සහිතයි</div>
+        </div>
+      </div>
+
+      <button
+        id="start-btn"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark active:scale-[0.99] text-white font-semibold text-base px-8 py-3.5 rounded-xl shadow-md transition-all cursor-pointer"
+      >
+        <span>ප්‍රශ්නාවලිය ආරම්භ කරන්න</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <!-- Progress Bar & Counter -->
+      <div class="mb-5">
+        <div class="flex justify-between items-center text-sm font-medium mb-2">
+          <span class="text-maroon font-bold">
+            ප්‍රශ්නය <span id="current-q-num">1</span> / <span id="total-q-num">10</span>
+          </span>
+          <span id="progress-percent" class="text-muted text-xs">10%</span>
+        </div>
+        <div class="w-full h-2.5 bg-borderwarm/70 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-maroon rounded-full transition-all duration-300 ease-out"
+            style="width: 10%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="fade-in bg-card border border-borderwarm rounded-2xl shadow-md p-5 sm:p-8">
+        <div class="mb-2">
+          <span class="inline-block bg-parchment border border-borderwarm text-muted text-xs font-semibold px-2.5 py-1 rounded-md">
+            ප්‍රශ්න අංක <span id="q-badge-num">01</span>
+          </span>
+        </div>
+
+        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-ink leading-relaxed mb-6">
+          <!-- Question text injected here -->
+        </h2>
+
+        <!-- Options Container -->
+        <div id="options-container" class="space-y-3">
+          <!-- Option buttons injected here -->
+        </div>
+
+        <!-- Instant Feedback Box -->
+        <div id="feedback-box" class="hidden mt-6 rounded-xl p-4 sm:p-5 border text-sm sm:text-base leading-relaxed fade-in">
+          <!-- Feedback content injected here -->
+        </div>
+
+        <!-- Next Button Row -->
+        <div id="next-btn-wrapper" class="hidden mt-6 flex justify-end">
+          <button
+            id="next-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white font-semibold px-6 py-3 rounded-xl shadow transition-all cursor-pointer"
+          >
+            <span id="next-btn-text">ඊළඟ ප්‍රශ්නය</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS SCREEN -->
+    <section id="results-screen" class="hidden fade-in">
+      <!-- Score Summary Card -->
+      <div class="bg-card border border-borderwarm border-t-4 border-t-maroon rounded-2xl shadow-md p-6 sm:p-9 text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-maroon-soft text-maroon mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">ප්‍රතිඵල සටහන</h2>
+        <p id="encouragement-msg" class="text-maroon font-medium text-sm sm:text-base mb-6">
+          <!-- Encouraging Sinhala message -->
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+          <div class="bg-parchment border border-borderwarm rounded-2xl px-7 py-4 min-w-[140px]">
+            <div class="text-3xl font-bold text-maroon">
+              <span id="final-score">0</span> / <span id="final-total">10</span>
+            </div>
+            <div class="text-xs text-muted mt-1">මුළු ලකුණු</div>
+          </div>
+          <div class="bg-parchment border border-borderwarm rounded-2xl px-7 py-4 min-w-[140px]">
+            <div id="final-percentage" class="text-3xl font-bold text-emerald-700">0%</div>
+            <div class="text-xs text-muted mt-1">සාර්ථකත්ව ප්‍රතිශතය</div>
+          </div>
+        </div>
+
+        <button
+          id="restart-btn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white font-semibold px-7 py-3.5 rounded-xl shadow transition-all cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>නැවත ආරම්භ කරන්න</span>
+        </button>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="bg-card border border-borderwarm rounded-2xl shadow-md p-5 sm:p-8">
+        <h3 class="text-lg font-bold text-ink border-b border-borderwarm pb-3 mb-5">
+          ප්‍රශ්නාවලියේ සම්පූර්ණ සමාලෝචනය
+        </h3>
+        <div id="review-container" class="space-y-4">
+          <!-- Review items injected here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-muted py-5 border-t border-borderwarm/60">
+    බෞද්ධ තර්ක ශාස්ත්‍රය — න්‍යාය බින්දුව සටහන් ඇසුරින් සකස් කළ MCQ පුහුණු යෙදුම
+  </footer>
+
+  <script>
+    // Quiz Questions Data (Exact 10 questions and per-option explanations in Sinhala)
+    const quizData = [
+      {
+        question: "ධර්මකීර්ති පාදයන්ගේ මතය අනුව, කලින් තිබූ ඥානය නිවැරදි යැයි තහවුරු වූ විට එය හඳුන්වනු ලබන්නේ කුමන නමකින්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "මිථ්‍යා ඥාන",
+            explanation: "ඥානය වැරදි නම් එය මිථ්‍යා ඥාන හෝ භ්‍රම/භ්‍රාන්ති ලෙස හඳුන්වයි."
+          },
+          {
+            label: "B",
+            text: "සම්‍යක් ඥාන",
+            explanation: "නිවැරදියි! කලින් තිබූ ඥානය නිවැරදි යැයි තහවුරු වූ විට එය 'සම්‍යක් ඥාන' (හෝ ප්‍රමාණ/ප්‍රමාණඵල) නම් වේ."
+          },
+          {
+            label: "C",
+            text: "අනුමාන ඥාන",
+            explanation: "අනුමානය යනු සම්‍යක් ඥානය ලබා ගන්නා ප්‍රධාන ක්‍රම 2න් එකකි; තහවුරු වූ නිවැරදි දැනීමට කියන නම නොවේ."
+          },
+          {
+            label: "D",
+            text: "කල්පනා පෝඪ",
+            explanation: "කල්පනා පෝඪ යනු සංකල්ප/නාම ගෝත්‍ර සමඟ මිශ්‍ර වූ සවිකල්පක දැනුමකි."
+          }
+        ]
+      },
+      {
+        question: "න්‍යාය බින්දුවට ලියැවුණු ප්‍රධාන ටීකා අතරින්, විනීත දේව ටීකාවට වඩා වඩාත් නිවැරදි යැයි සැලකෙන්නේ කුමන ටීකාවද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "විනීත දේව ටීකාව",
+            explanation: "භාරතීයයන් තම අධ්‍යයන කටයුතුවලදී විනීත දේව ටීකාව යොදා ගත්තද, ඊට වඩා නිවැරදි යැයි සැලකෙන්නේ ධර්මෝත්තර ටීකාවයි."
+          },
+          {
+            label: "B",
+            text: "ධර්මෝත්තර ටීකාව",
+            explanation: "නිවැරදියි! සටහන් අනුව විනීත දේව ටීකාවට වඩා ධර්මෝත්තර ටීකාව වඩාත් නිවැරදි යැයි කියනු ලැබේ."
+          },
+          {
+            label: "C",
+            text: "වාක්‍යාර කවි ටීකාව",
+            explanation: "එය ටිබෙට්/මෙරට සම්ප්‍රදාය හා සම්බන්ධව සඳහන් වන අතර ප්‍රධාන ටීකා දෙක අතරට නොගැනේ."
+          },
+          {
+            label: "D",
+            text: "නාලන්දා ටීකාව",
+            explanation: "එවැනි ටීකාවක් න්‍යාය බින්දුවේ ප්‍රධාන ටීකා ලෙස සටහන් කර නැත."
+          }
+        ]
+      },
+      {
+        question: "සතිශ්චන්ද්‍ර විද්‍යාභූෂණ (1921) විසින් සිය 'A History of Indian Logic' කෘතියේදී 'මධ්‍යකාලීන තාර්කික බවේ පියා' ලෙස හඳුන්වන්නේ කවුරුන්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "ධර්මකීර්ති පාදයන්",
+            explanation: "ධර්මකීර්ති පාදයන් න්‍යාය බින්දුව රචනා කළ අතර, 'මධ්‍යකාලීන තාර්කික බවේ පියා' ලෙස හැඳින්වෙන්නේ දිග්නාග පාදයන්ය."
+          },
+          {
+            label: "B",
+            text: "දිග්නාග පාදයන්",
+            explanation: "නිවැරදියි! සංයුක්ත සම්මුතියක් ලෙස බෞද්ධ තර්ක ශාස්ත්‍රය දියුණු කිරීමේ ගෞරවය හිමි දිග්නාග පාදයන් මෙසේ හඳුන්වයි."
+          },
+          {
+            label: "C",
+            text: "විනීත දේව පාදයන්",
+            explanation: "උන්වහන්සේ න්‍යාය බින්දුවට ටීකාවක් ලියූ ආචාර්යවරයෙකි."
+          },
+          {
+            label: "D",
+            text: "ධර්මෝත්තර පාදයන්",
+            explanation: "උන්වහන්සේ ධර්මෝත්තර ටීකාව රචනා කළ ආචාර්යවරයාය."
+          }
+        ]
+      },
+      {
+        question: "ප්‍රත්‍යක්ෂයක් වැරදී යා හැකි හේතු හතර අතරින්, 'ගිනි බෝලයක් ගිනි වළල්ලක් සේ දිස්වීම' කුමන කරුණට නිදසුනක් ලෙස දක්වා ඇත්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "තිමිර",
+            explanation: "තිමිර යනු ඇසේ ලෙඩ/ඉන්ද්‍රියගත දෝෂ නිසා ඇතිවන වැරදි දැකීමකි (උදා: කෙස් රොදවල්, සඳ දෙකක් පෙනීම)."
+          },
+          {
+            label: "B",
+            text: "ආශුභ්‍රමණය",
+            explanation: "නිවැරදියි! ආශුභ්‍රමණය යනු වේගයෙන් කැරකීමයි. ගිනි බෝලයක් වේගයෙන් කැරකෙන විට ගිනි වළල්ලක් සේ පෙනීම මීට උදාහරණයකි."
+          },
+          {
+            label: "C",
+            text: "නෞයානය",
+            explanation: "නෞයානය යනු ඔරුවේ යන විට ඈත දර්ශන චලනය වන බව පෙනීම වැනි ස්ථාන අසංයෝගයයි."
+          },
+          {
+            label: "D",
+            text: "සංක්ෂෝභය",
+            explanation: "සංක්ෂෝභය යනු වා, පිත්, සෙම් කිපීම හෝ සන්නිපාත ලෙඩ වැනි අභ්‍යන්තර රෝගාබාධ නිසා ඇතිවන වෙනසයි."
+          }
+        ]
+      },
+      {
+        question: "ප්‍රත්‍යක්ෂ කරන මොහොතේ සිටින ස්ථානය හා වස්තුව අතර සම්බන්ධතා අසංයෝග වීම නිසා, ඔරුවේ යනවිට ඈතින් බලා දර්ශන චලනය වන බව දිස්වීම කුමන භ්‍රාන්ති හේතුවට අයත් වේද?",
+        correctIndex: 2,
+        options: [
+          {
+            label: "A",
+            text: "තිමිර",
+            explanation: "තිමිර යනු ඇසේ ආබාධ නිසා ඇතිවන දෝෂයකි."
+          },
+          {
+            label: "B",
+            text: "ආශුභ්‍රමණය",
+            explanation: "ආශුභ්‍රමණය යනු වස්තුවක් වේගයෙන් කැරකීම නිසා ඇතිවන වැරදි දැකීමකි."
+          },
+          {
+            label: "C",
+            text: "නෞයානය",
+            explanation: "නිවැරදියි! ගමන් කරන යානය (ඔරුව) සහ දෘශ්‍යමාන වස්තුව අතර සම්බන්ධතා අසංයෝග වීම 'නෞයානය' ලෙස හඳුන්වයි."
+          },
+          {
+            label: "D",
+            text: "සංක්ෂෝභය",
+            explanation: "සංක්ෂෝභය යනු ශරීරයේ අභ්‍යන්තර රෝගාබාධ නිසා ප්‍රත්‍යක්ෂය වෙනස් වීමයි."
+          }
+        ]
+      },
+      {
+        question: "බාහිර ඉන්ද්‍රිය අරමුණ හා ගැටී, මනසික අවධානය සමඟ මනෝ විඥානයට ගොස් 'නාම, ගෝත්‍ර' ලෙස අර්ථ දක්වමින් ඇතිවන ප්‍රත්‍යක්ෂය කුමන ස්වභාවයක් ගනීද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "නිර්විකල්පක ප්‍රත්‍යක්ෂය",
+            explanation: "නිර්විකල්පක යනු නාමයෙන් තොර, වචනවලින් මුළා නොවූ මූලික ඉන්ද්‍රිය දැනුමයි."
+          },
+          {
+            label: "B",
+            text: "සවිකල්පක ප්‍රත්‍යක්ෂය",
+            explanation: "නිවැරදියි! නාම, ගෝත්‍ර ලෙස අර්ථ දක්වමින් මනසට පැමිණි විට එය 'සවිකල්පක ප්‍රත්‍යක්ෂය' (කල්පනා පෝඪ) බවට පත්වේ."
+          },
+          {
+            label: "C",
+            text: "යෝගී ප්‍රත්‍යක්ෂය",
+            explanation: "යෝගී ප්‍රත්‍යක්ෂය යනු ප්‍රත්‍යක්ෂ ආකාර 4න් 4 වැන්න මිස නාම ගෝත්‍ර ආරෝපණය කරන දැනුම නොවේ."
+          },
+          {
+            label: "D",
+            text: "අභ්‍රාන්ත ඥානය",
+            explanation: "අභ්‍රාන්ත යනු භ්‍රාන්තියෙන් (වැරදි දැකීමෙන්) තොර වූ ඥානයයි."
+          }
+        ]
+      },
+      {
+        question: "බෞද්ධ තර්ක ශාස්ත්‍රයට අනුව, මානස ප්‍රත්‍යක්ෂ ඥානයේ අරමුණ වන්නේ කුමක්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "මනසට පමණක් ගෝචර වන වෙනම අරමුණක්",
+            explanation: "මනස ඉන්ද්‍රියක් ලෙස සලකා වෙනම අරමුණක් ග්‍රහණය කිරීම මෙහිදී සිදු නොවේ."
+          },
+          {
+            label: "B",
+            text: "ඉන්ද්‍රිය ප්‍රත්‍යක්ෂ ඥානයේ අරමුණම",
+            explanation: "නිවැරදියි! සටහනේ දැක්වෙන පරිදි ඉන්ද්‍රිය ප්‍රත්‍යක්ෂය හා මානස ප්‍රත්‍යක්ෂය යන දෙකෙහිම අරමුණ එකක්ම වේ."
+          },
+          {
+            label: "C",
+            text: "කල්පනා මගින් නිර්මාණය කළ අරමුණක්",
+            explanation: "ප්‍රත්‍යක්ෂය කල්පනාවෙන් තොර විය යුතුය."
+          },
+          {
+            label: "D",
+            text: "නාම හා ගෝත්‍ර පමණි",
+            explanation: "නාම ගෝත්‍ර ඇති වන්නේ සවිකල්පක අවස්ථාවේදීය."
+          }
+        ]
+      },
+      {
+        question: "මජ්ඣිම නිකායේ මහා හත්ථිපදෝපම සූත්‍රය ඇසුරින් ඉන්ද්‍රිය ප්‍රත්‍යක්ෂය ඇතිවීමට දැක්වෙන කරුණු අතර, 'චක්ඛු අපරිභින්නං හෝති' යන්නෙන් අදහස් වන්නේ කුමක්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "බාහිර රූපයක් ඇසට ගැටීම",
+            explanation: "එය 'රූපං ච ආපාථං ගච්ඡති' යන්නේ අර්ථයයි."
+          },
+          {
+            label: "B",
+            text: "මනා ක්‍රියාකාරීත්වයක් ඇති නොබිඳුණු ඇසක් තිබීම",
+            explanation: "නිවැරදියි! 'චක්ඛු අපරිභින්නං හෝති' යනු නොබිඳුණු / නිපුණ ඇසක් තිබිය යුතු බවයි."
+          },
+          {
+            label: "C",
+            text: "මානසික අවධානය තිබීම",
+            explanation: "මානසික අවධානය 'තජ්ජෝ සමන්නාහාරෝ හෝති' යන්නෙන් දැක්වේ."
+          },
+          {
+            label: "D",
+            text: "නාම ගෝත්‍රවලට බෙදීම",
+            explanation: "එය නිර්විකල්පක ඉන්ද්‍රිය ප්‍රත්‍යක්ෂයට අයත් නොවේ."
+          }
+        ]
+      },
+      {
+        question: "'සර්වචිත්තචෛතසිකානාමාත්ම - සංවේදනං' යනුවෙන් න්‍යාය බින්දුවේ දක්වා ඇත්තේ කුමන ප්‍රත්‍යක්ෂ ඥානය පිළිබඳවද?",
+        correctIndex: 2,
+        options: [
+          {
+            label: "A",
+            text: "ඉන්ද්‍රිය ප්‍රත්‍යක්ෂ ඥානය",
+            explanation: "ඉන්ද්‍රිය ප්‍රත්‍යක්ෂය යනු ඇස, කන ආදී ඉන්ද්‍රිය 5න් ලබන මූලික නිර්විකල්පක ඥානයයි."
+          },
+          {
+            label: "B",
+            text: "මානස ප්‍රත්‍යක්ෂ ඥානය",
+            explanation: "මානස ප්‍රත්‍යක්ෂය යනු ඉන්ද්‍රිය විඥානය හා එහි අරමුණ ඇසුරින් උපන් මනෝ විඥානයයි."
+          },
+          {
+            label: "C",
+            text: "ආත්ම සංවේදන ප්‍රත්‍යක්ෂ ඥානය",
+            explanation: "නිවැරදියි! සැප දුක ආදී වශයෙන් පෞද්ගලිකව තමා තුළම විඳ ගනු ලබන නිර්විකල්පක අත්දැකීම් 'ආත්ම සංවේදන / ස්ව සංවේදන ප්‍රත්‍යක්ෂය' ලෙස හඳුන්වයි."
+          },
+          {
+            label: "D",
+            text: "යෝගී ප්‍රත්‍යක්ෂ ඥානය",
+            explanation: "සටහනේ මෙම පාඨය දක්වා ඇත්තේ 3 වන ප්‍රත්‍යක්ෂය වන ආත්ම සංවේදනය යටතේය."
+          }
+        ]
+      },
+      {
+        question: "සටහනේ අවසන් පිටුවේ දැක්වෙන පරිදි, පූර්ව අත්දැකීම් හා සංකල්ප හරහා නිර්මාණය කරගන්නා ඥානය (උදා: පෑන දිහා බලන්නේ තමන් මුලින් දන්න නිසා) පිළිබඳ නිවැරදි අදහස කුමක්ද?",
+        correctIndex: 1,
+        options: [
+          {
+            label: "A",
+            text: "එය පරම සම්‍යක් ඥානයකි",
+            explanation: "සංකල්ප හා පූර්ව අත්දැකීම් මත පදනම් වූ ඥානය සම්‍යක් ඥානය නොවේ."
+          },
+          {
+            label: "B",
+            text: "එය සම්‍යක් ඥානයක් නොවේ",
+            explanation: "නිවැරදියි! බෞද්ධ තර්ක ශාස්ත්‍රයට අනුව කල්පනා/සංකල්ප හරහා නිර්මාණය කරගත් ඥානය සම්‍යක් ඥානය නොවේ."
+          },
+          {
+            label: "C",
+            text: "එය නිර්විකල්පක ප්‍රත්‍යක්ෂයකි",
+            explanation: "එය පූර්ව අත්දැකීම් හා නාම සම්බන්ධ වන බැවින් නිර්විකල්පක නොවේ."
+          },
+          {
+            label: "D",
+            text: "එය භ්‍රාන්තියෙන් තොර ශුද්ධ ඥානයකි",
+            explanation: "සංකල්ප මුල් නොවූ ශුද්ධ ඥානය පමණක් ප්‍රත්‍යක්ෂ සම්‍යක් ඥානය වේ."
+          }
+        ]
+      }
+    ];
+
+    // App State
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    // DOM Elements
+    const miniHeader = document.getElementById('mini-header');
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+
+    const startBtn = document.getElementById('start-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const nextBtnText = document.getElementById('next-btn-text');
+    const nextBtnWrapper = document.getElementById('next-btn-wrapper');
+    const restartBtn = document.getElementById('restart-btn');
+
+    const liveScoreEl = document.getElementById('live-score');
+    const liveTotalEl = document.getElementById('live-total');
+    const currentQNumEl = document.getElementById('current-q-num');
+    const totalQNumEl = document.getElementById('total-q-num');
+    const qBadgeNumEl = document.getElementById('q-badge-num');
+    const progressBarEl = document.getElementById('progress-bar');
+    const progressPercentEl = document.getElementById('progress-percent');
+
+    const questionCardEl = document.getElementById('question-card');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainerEl = document.getElementById('options-container');
+    const feedbackBoxEl = document.getElementById('feedback-box');
+
+    const finalScoreEl = document.getElementById('final-score');
+    const finalTotalEl = document.getElementById('final-total');
+    const finalPercentageEl = document.getElementById('final-percentage');
+    const encouragementMsgEl = document.getElementById('encouragement-msg');
+    const reviewContainerEl = document.getElementById('review-container');
+
+    // Initialize Quiz
+    function initQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      userAnswers = [];
+
+      liveScoreEl.textContent = '0';
+      liveTotalEl.textContent = quizData.length;
+      totalQNumEl.textContent = quizData.length;
+      finalTotalEl.textContent = quizData.length;
+
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      miniHeader.classList.remove('hidden');
+      quizScreen.classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      const q = quizData[currentQuestionIndex];
+      const qNumber = currentQuestionIndex + 1;
+      const pct = Math.round((qNumber / quizData.length) * 100);
+
+      // Update progress UI
+      currentQNumEl.textContent = qNumber;
+      qBadgeNumEl.textContent = String(qNumber).padStart(2, '0');
+      progressBarEl.style.width = `${pct}%`;
+      progressPercentEl.textContent = `${pct}%`;
+
+      // Reset card animation
+      questionCardEl.classList.remove('fade-in');
+      void questionCardEl.offsetWidth;
+      questionCardEl.classList.add('fade-in');
+
+      // Set question text
+      questionTextEl.textContent = q.question;
+
+      // Clear previous options and feedback
+      optionsContainerEl.innerHTML = '';
+      feedbackBoxEl.className = 'hidden';
+      feedbackBoxEl.innerHTML = '';
+      nextBtnWrapper.classList.add('hidden');
+
+      // Set Next Button Label
+      nextBtnText.textContent =
+        currentQuestionIndex === quizData.length - 1
+          ? 'ප්‍රතිඵල බලන්න'
+          : 'ඊළඟ ප්‍රශ්නය';
+
+      // Create Option Buttons
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className =
+          'option-card w-full text-left flex items-start gap-3.5 p-4 rounded-xl border-2 border-borderwarm bg-white cursor-pointer';
+
+        btn.innerHTML = `
+          <span class="option-badge shrink-0 w-8 h-8 rounded-lg bg-parchment border border-borderwarm text-maroon font-bold text-sm flex items-center justify-center">
+            ${opt.label}
+          </span>
+          <span class="option-text text-sm sm:text-base font-medium text-ink pt-0.5 leading-snug">
+            ${opt.text}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => handleAnswerSelect(idx));
+        optionsContainerEl.appendChild(btn);
+      });
+    }
+
+    // Handle Answer Selection
+    function handleAnswerSelect(selectedIndex) {
+      const q = quizData[currentQuestionIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      const optionButtons = optionsContainerEl.querySelectorAll('button');
+
+      // Lock all options
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const badge = btn.querySelector('.option-badge');
+
+        if (idx === q.correctIndex) {
+          // Highlight CORRECT answer in green
+          btn.classList.remove('border-borderwarm', 'bg-white');
+          btn.classList.add('border-emerald-600', 'bg-emerald-50');
+          badge.classList.remove('bg-parchment', 'border-borderwarm', 'text-maroon');
+          badge.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+        } else if (idx === selectedIndex && !isCorrect) {
+          // Highlight WRONG selected choice in red
+          btn.classList.remove('border-borderwarm', 'bg-white');
+          btn.classList.add('border-red-600', 'bg-red-50');
+          badge.classList.remove('bg-parchment', 'border-borderwarm', 'text-maroon');
+          badge.classList.add('bg-red-600', 'border-red-600', 'text-white');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Record answer & update score
+      if (isCorrect) {
+        score++;
+        liveScoreEl.textContent = score;
+      }
+
+      userAnswers.push({
+        questionIndex: currentQuestionIndex,
+        selectedIndex: selectedIndex,
+        correctIndex: q.correctIndex,
+        isCorrect: isCorrect
+      });
+
+      // Show instant feedback box
+      const selectedOpt = q.options[selectedIndex];
+      const correctOpt = q.options[q.correctIndex];
+
+      if (isCorrect) {
+        feedbackBoxEl.className =
+          'mt-6 rounded-xl p-4 sm:p-5 border border-emerald-300 bg-emerald-50 text-emerald-950 text-sm sm:text-base leading-relaxed fade-in';
+        feedbackBoxEl.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-emerald-800 mb-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>නිවැරදි පිළිතුරකි!</span>
+          </div>
+          <p>${correctOpt.explanation}</p>
+        `;
+      } else {
+        feedbackBoxEl.className =
+          'mt-6 rounded-xl p-4 sm:p-5 border border-red-300 bg-red-50 text-red-950 text-sm sm:text-base leading-relaxed fade-in';
+        feedbackBoxEl.innerHTML = `
+          <div class="flex items-center gap-2 font-bold text-red-800 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>වැරදි පිළිතුරකි</span>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white/80 border border-red-200 rounded-lg p-3">
+              <div class="font-bold text-red-800 text-xs sm:text-sm mb-1">
+                1. ඇයි ඔබ තෝරාගත් පිළිතුර (${selectedOpt.label}) වැරදිද?
+              </div>
+              <p class="text-ink text-sm">${selectedOpt.explanation}</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+              <div class="font-bold text-emerald-800 text-xs sm:text-sm mb-1">
+                2. නිවැරදි පිළිතුර හා පැහැදිලි කිරීම (${correctOpt.label}: ${correctOpt.text})
+              </div>
+              <p class="text-ink text-sm">${correctOpt.explanation}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      nextBtnWrapper.classList.remove('hidden');
+    }
+
+    // Move to Next Question or Results
+    function handleNext() {
+      if (currentQuestionIndex < quizData.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // Render Results Screen
+    function showResults() {
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+
+      finalScoreEl.textContent = score;
+      finalPercentageEl.textContent = `${pct}%`;
+
+      // Dynamic encouraging Sinhala message
+      if (pct >= 90) {
+        encouragementMsgEl.textContent = 'විශිෂ්ටයි! ඔබ න්‍යාය බින්දුව පාඩම ඉතාමත් හොඳින් ප්‍රගුණ කර ඇත.';
+        finalPercentageEl.className = 'text-3xl font-bold text-emerald-700';
+      } else if (pct >= 70) {
+        encouragementMsgEl.textContent = 'ඉතා හොඳයි! තවදුරටත් සටහන් කියවා 100%ක් ලබා ගැනීමට උත්සාහ කරන්න.';
+        finalPercentageEl.className = 'text-3xl font-bold text-emerald-700';
+      } else if (pct >= 50) {
+        encouragementMsgEl.textContent = 'හොඳ උත්සාහයක්! පහත සමාලෝචනය කියවා වැරදුණු කරුණු නැවත මතක් කර ගන්න.';
+        finalPercentageEl.className = 'text-3xl font-bold text-amber-600';
+      } else {
+        encouragementMsgEl.textContent = 'උත්සාහය අත්නොහරින්න! සටහන් පිටු 10 නැවත කියවා ප්‍රශ්නාවලිය නැවත කරන්න.';
+        finalPercentageEl.className = 'text-3xl font-bold text-red-700';
+      }
+
+      // Render detailed review
+      reviewContainerEl.innerHTML = '';
+      userAnswers.forEach((ans, idx) => {
+        const q = quizData[ans.questionIndex];
+        const selectedOpt = q.options[ans.selectedIndex];
+        const correctOpt = q.options[ans.correctIndex];
+
+        const item = document.createElement('div');
+        item.className = `rounded-xl border p-4 sm:p-5 ${
+          ans.isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'
+        }`;
+
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">
+              ${idx + 1}. ${q.question}
+            </h4>
+            <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${
+              ans.isCorrect
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                : 'bg-red-100 text-red-800 border border-red-300'
+            }">
+              ${ans.isCorrect ? 'නිවැරදියි' : 'වැරදියි'}
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1.5 mt-3">
+            <p class="${ans.isCorrect ? 'text-emerald-800' : 'text-red-800'} font-medium">
+              ඔබේ පිළිතුර: <strong>${selectedOpt.label}) ${selectedOpt.text}</strong>
+            </p>
+            ${
+              !ans.isCorrect
+                ? `<p class="text-red-900 bg-white/70 border border-red-200 rounded-lg p-2.5">
+                     <strong>වැරදුණු හේතුව:</strong> ${selectedOpt.explanation}
+                   </p>`
+                : ''
+            }
+            <p class="text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+              <strong>නිවැරදි පිළිතුර:</strong> ${correctOpt.label}) ${correctOpt.text} — ${correctOpt.explanation}
+            </p>
+          </div>
+        `;
+
+        reviewContainerEl.appendChild(item);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Event Listeners
+    startBtn.addEventListener('click', initQuiz);
+    nextBtn.addEventListener('click', handleNext);
+    restartBtn.addEventListener('click', initQuiz);
+  </script>
+</body>
+</html>
